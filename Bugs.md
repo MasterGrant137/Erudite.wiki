@@ -40,3 +40,21 @@ components' useSelectors to reflect the changes in the store.
 + I felt that something must be lurking in the background that relied on the backend port, some process that was not included in the three aforementioned files within which I indicated the new port or which was not registering the changes (using old data much like the proxy issue previously encountered). That's all that seemed to explain how this could work on the deployed site (which runs its own servers) and locally with AirPlay turned off (freeing up the original port which could be in use in more than the three locations I modified).
   + I removed the port variable from my .env to eliminate redundancy, thereby preventing future conflict with the host's ports for the deployed site. This is because the line where it is referenced in */config/index.js* is meant to allow the host Heroku to interject the port it sees fit: `port: process.env.PORT || 5500` and to use the specified port for all other cases.
   + I exited out of the VSCode window containing the project and restarted the server multiple times to no avail. I noticed a favicon from another project (not currently running on that port) was persisting in the tab of port 3000 even upon hard refresh and that made me recontemplate my previous postulation that stale data usage by one of the processes could be the matrix of this error. I resolved to shut down VSCode completely, restart my computer, and rerun my front and backend servers. This proved successful.
+---
+# Stale Terminal Problem
+### Issue
++ An odd behavior with the scraper I discovered was that the terminal seemed to have memory of my last search.
+### Solution
++ I had to restart my server, kill my terminal, take out the comments, and clear the file, to prevent it fetching from code that had already been commented out throughout the entire document. There was no other clear explanation other than the terminal retaining previous calls.
+---
+# YouTube ID Clash
+### Issue
++ React was rasing an error on two children bearing the same key, pertaining to the MySongsPage component. I realized that setting the key to the YouTube iFrame id wasn't as unique as I thought, It turns out that there were several hash collisions.
+### Solution
++ I changed it from using the second capture group in my iFrame regex: `{song.media.replace(iframeRegex, '$2')}` to accessing the song's id from the database: `song.id`.
+---
+Row Size Exceeded Problem
+### Error 
++ `index row size 3624 exceeds btree version 4 maximum 2704 for index "Songs_body_key"`
+### Solution
++ There was too much indexing required from database to determine if each line was unique. I decided to add strings to a Set object beforehand and take the constraint out of database so to lessen the strain.
