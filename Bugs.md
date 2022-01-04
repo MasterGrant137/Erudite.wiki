@@ -59,3 +59,23 @@ Row Size Exceeded Problem
 ### Solution
 + There was too much indexing required from database to determine if each line was unique. I decided to add strings to a Set object beforehand and take the constraint out of database so to lessen the strain.
 ---
+Sequelize Can't Resolve Error
+### Error
++ `Unable to resolve sequelize package in /app`
+### Solution
++ I was using the incorrect set of commands: 
+
+  ```shell
+  <!-- I needed to use: -->
+  heroku run npm run sequelize db:seed:undo:all
+  heroku run npm run sequelize db:migrate:undo:all
+  heroku run npm run sequelize db:migrate
+  heroku run npm run sequelize db:seed:all
+
+  <!-- Instead of: -->
+  heroku run npx sequelize-cli db:seed:undo:all
+  heroku run npx sequelize-cli db:migrate:undo:all
+  heroku run npx sequelize-cli db:migrate
+  heroku run npx sequelize-cli db:seed:all
+  ```
+ 
