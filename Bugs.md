@@ -12,23 +12,23 @@ create another action creator for mySongs after discovering that the states were
 in my store and thus yielding amalgamated results in either component. After this, I altered the
 components' useSelectors to reflect the changes in the store.
 ---
-Hidden Typecasting Phenomenon
+# Hidden Typecasting Phenomenon
 ### Question
 + I ran into the unique key error on one of my react components, but it didn’t behave normally. I tried several different ways to eliminate it until finally doing this: `<div key={song?.id + 0}>`. Any ideas why `<div key={song?.id}>` wouldn’t work?
 + Initially, I though it had to do with some other key nested inside the component but there are no other keys present. I wanted to make sure it wasn’t about being a different value than the id so I added 0 instead of some other arbitrary number and like I expected it still worked. But, as soon as I remove the operation or add something like NaN (to check if it’s even hitting there), an error is thrown.
 ### Answer
 + The `+ 0` is behaving like the unary plus. There is typecasting going on the scenes which in my case was favorable but unexpected.
 ---
-YouTube Privacy Issue
+# YouTube Privacy Issue
 ### Issue
 + YouTube creators have the ability to block the ability to embed their links. I ran into this issue after I deployed on Heroku. Every one of the carefully parsed and reconstructed iframes had been blocked.
 ### Solution
 + So, I used the cover art as the thumbnail, modified my parsing, and converted every one of the iframes into images wrapped in links or images that called a handler to redirect to a local page. The spirit of the site was preserved alongside the structure of a significant portion of the codebase. Intriguingly, this all resulted in a net gain for performance which can be attributed to the fact that iframes no longer had to be rendered. Furthermore, the crispness of the cover art I scraped and used to replace the iframe thumbnails resulted in an aesthtic boost to the site. This  both speaks to the importance of regularly testing one's deployed site and acts as a testament to how desirable outcomes can be gleaned from undesirable occurrences if one maintains a patient and determined mindset.
 ---
-Port Clash
-## Issue
+# Port Clash
+### Issue
 + The OS Monterrey on Mac appropriated port 5000 for use by AirPlay, (checking or unchecking the AirPlay Reciever in settings controls this function).
-## Solution
+### Solution
   + I thought that changing my */backend/config/index.js*, */backend/env*, and */frontend/package.json* files alone would rectify this; however, this resulted in an enigmatic error—all requests were returning 403s:
     ```
     Proxy error: Could not proxy request /erudite/session from
