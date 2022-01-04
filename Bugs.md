@@ -58,3 +58,4 @@ Row Size Exceeded Problem
 + `index row size 3624 exceeds btree version 4 maximum 2704 for index "Songs_body_key"`
 ### Solution
 + There was too much indexing required from database to determine if each line was unique. I decided to add strings to a Set object beforehand and take the constraint out of database so to lessen the strain.
+---
