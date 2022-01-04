@@ -1,1 +1,1 @@
-Welcome to the Erudite wiki!
+Welcome to the Erudite wiki, feel free to explore!
