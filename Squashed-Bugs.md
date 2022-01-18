@@ -23,7 +23,29 @@ components' useSelectors to reflect the changes in the store.
 ### Issue
 + YouTube creators have the ability to block the ability to embed their links. I ran into this issue after I deployed on Heroku. Every one of the carefully parsed and reconstructed iframes had been blocked.
 ### Solution
-+ So, I used the cover art as the thumbnail, modified my parsing, and converted every one of the iframes into images wrapped in links or images that called a handler to redirect to a local page. The spirit of the site was preserved alongside the structure of a significant portion of the codebase. Intriguingly, this all resulted in a net gain for performance which can be attributed to the fact that iframes no longer had to be rendered. Furthermore, the crispness of the cover art I scraped and used to replace the iframe thumbnails resulted in an aesthtic boost to the site. This  both speaks to the importance of regularly testing one's deployed site and acts as a testament to how desirable outcomes can be gleaned from undesirable occurrences if one maintains a patient and determined mindset.
++ So, I used the cover art as the thumbnail, modified my parsing, and converted every one of the iframes into images wrapped in links or which called a handler (for local redirects).
+### Conclusion
++ The spirit of the site was preserved alongside the structure of a significant portion of the codebase. Intriguingly, this all resulted in a net gain for performance which can be attributed to the fact that iframes no longer had to be rendered. Furthermore, the crispness of the cover art I scraped and used to replace the iframe thumbnails resulted in an aesthtic boost to the site. This  both speaks to the importance of regularly testing one's deployed site and acts as a testament to how desirable outcomes can be gleaned from undesirable occurrences if one maintains a patient and determined mindset.
+---
+# Cross-Origin Blocking Bug
+### Error
++ On my deployed site, the following error prevented any of my images from being rendered:
+    ```
+    images.genius.com/9dc66306cd3f6d048434600ad9fea747.1000x1000x1.jpg:1 GET
+    https://images.genius.com/9dc66306cd3f6d048434600ad9fea747.1000x1000x1.jpg
+    net::ERR_BLOCKED_BY_RESPONSE.NotSameOriginAfterDefaultedToSameOriginByCoep 200
+    ```
++ Chrome DevTools stated the following:
+   ```
+   Because your site has the Cross-Origin Embedder Policy (COEP) enabled, each resource must specify a
+   suitable Cross-Origin Resource Policy (CORP). This behavior prevents a document from loading cross-
+   origin resources which don’t explicitly grant permission to be loaded.
+
+   ...
+   ```
+### Solution
++ In each image, I placed the following: `crossOrigin={process.env.NODE_ENV === 'production' ? 'anonymous' : false}`.
++ `process.env.NODE_ENV === 'production' ?` assures that `crossOrigin='anonymous'` is utilized only for deployed environments (otherwise, the issue reverses and the local environment doesn't render images while the deployed one does). 
 ---
 # Port Clash
 ### Issue
